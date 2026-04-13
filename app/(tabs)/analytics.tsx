@@ -31,8 +31,9 @@ export default function Analytics() {
     // Herd Data
     const herd: any = {
         "101": { temp: 38.7, pregnant: true, milking: true, type: "cow" },
-        "102": { temp: 39.3, pregnant: false, milking: true, type: "cow" },
-        "103": { temp: 40.2, pregnant: false, milking: false, type: "bull" },
+        "102": { temp: 38.7, pregnant: true, milking: true, type: "cow" },
+        "103": { temp: 39.3, pregnant: false, milking: true, type: "cow" },
+        "104": { temp: 40.2, pregnant: false, milking: false, type: "bull" },
     };
 
     const animals = Object.values(herd);
@@ -69,6 +70,11 @@ export default function Analytics() {
             activity: [40, 35, 30, 25, 20, 18, 15],
             heart: [90, 88, 85, 90, 92, 94, 96],
         },
+        "104": {
+            temp: [39.0, 39.2, 39.4, 39.5, 39.6, 39.8, 40.0],
+            activity: [60, 55, 50, 55, 52, 50, 48],
+            heart: [80, 85, 88, 82, 84, 86, 89],
+        },
     };
 
     // Filter function
@@ -89,16 +95,6 @@ export default function Analytics() {
         <ScrollView style={styles.container}>
             <Text style={styles.header}>📊 Analytics</Text>
 
-            {/* 🔹 Lifecycle */}
-            <Text style={styles.section}>Herd Lifecycle</Text>
-            <View style={styles.row}>
-                <Card title="Cows" value={cows} color="#3498db" icon="🐄" />
-                <Card title="Bulls" value={bulls} color="#636e72" icon="🐂" />
-            </View>
-            <View style={styles.row}>
-                <Card title="Heifer" value={heifer} color="#fdcb6e" icon="🐄" />
-                <Card title="Calves" value={calves} color="#fdcb6e" icon="🐮" />
-            </View>
 
             {/* 🔹 Alerts */}
             <Text style={styles.section}> Alerts</Text>
