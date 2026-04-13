@@ -67,7 +67,7 @@ export default function Cows() {
               <Text>Heart Rate: {item.heart} BPM</Text>
               <Text>Rumination: {item.rumination}</Text>
 
-              {/* ✅ Pregnancy Status */}
+              {/* Pregnancy Status */}
               <Text style={styles.pregnancy}>
                 Pregnancy: {pregnancy.status}
               </Text>

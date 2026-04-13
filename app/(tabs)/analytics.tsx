@@ -96,21 +96,21 @@ export default function Analytics() {
             <Text style={styles.header}>📊 Analytics</Text>
 
 
-            {/* 🔹 Alerts */}
+            {/* Alerts */}
             <Text style={styles.section}> Alerts</Text>
             <View style={styles.row}>
                 <Card title="Pregnant" value={pregnant} color="#e84393" icon="🤰" />
                 <Card title="High Temp" value={highTemp} color="#d63031" icon="🌡" />
             </View>
 
-            {/* 🔹 Milking */}
+            {/* Milking */}
             <Text style={styles.section}> Milking Status </Text>
             <View style={styles.row}>
                 <Card title="Lactating" value={lactating} color="#16a085" icon="🥛" />
                 <Card title="Dry" value={dry} color="#636e72" icon="❌" />
             </View>
 
-            {/* 🔹 Select Cow */}
+            {/* Select Cow */}
             <Text style={styles.section}> Select Cow 🐄</Text>
             <Text
                 style={styles.dropdown}
@@ -133,7 +133,7 @@ export default function Analytics() {
                     </Text>
                 ))}
 
-            {/* 🔹 Chart Controls */}
+            {/* Chart Controls */}
             <View style={styles.controlsRow}>
 
                 {/* LEFT: Range */}
@@ -151,7 +151,6 @@ export default function Analytics() {
                     ))}
                 </View>
 
-                {/* RIGHT: Chart Type */}
                 <View style={styles.segment}>
                     <TouchableOpacity
                         style={[styles.button, chartType === "line" && styles.activeBtn]}
