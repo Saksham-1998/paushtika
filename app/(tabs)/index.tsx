@@ -1,98 +1,203 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet, ScrollView, Image, } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const Card = ({ title, value, color, icon, trend }: any) => (
+  <View style={[styles.card, { borderLeftColor: color }]}>
+
+    <View style={styles.cardTop}>
+      <Text style={styles.icon}>{icon}</Text>
+      <Text style={styles.cardTitle}>{title}</Text>
+    </View>
+
+    <View style={styles.cardBottom}>
+      <Text style={[styles.cardValue, { color }]}>{value}</Text>
+      {trend && <Text style={styles.trend}>{trend}</Text>}
+    </View>
+
+  </View>
+);
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  const cowData: any = {
+    "101": { temp: 38.7, pregnant: true, milking: true, type: "cow" },
+    "102": { temp: 39.3, pregnant: false, milking: true, type: "cow" },
+    "103": { temp: 40.2, pregnant: false, milking: false, type: "bull" },
+    "104": { temp: 38.6, pregnant: true, milking: true, type: "cow" },
+    "105": { temp: 39.8, pregnant: false, milking: false, type: "heifer" },
+    "106": { temp: 38.4, pregnant: false, milking: false, type: "calf" },
+    "107": { temp: 38.4, pregnant: false, milking: false, type: "calf" },
+    "108": { temp: 39.8, pregnant: false, milking: false, type: "heifer" },
+    "109": { temp: 39.8, pregnant: false, milking: false, type: "heifer" },
+
+  };
+
+  const animals = Object.values(cowData);
+
+  // Calculations
+  const pregnantCount = animals.filter((a: any) => a.pregnant).length;
+  const milkingCount = animals.filter((a: any) => a.milking).length;
+  const highTempCount = animals.filter((a: any) => a.temp > 39.5).length;
+  const calfCount = animals.filter((a: any) => a.type === "calf").length;
+  const bullCount = animals.filter((a: any) => a.type === "bull").length;
+
+  const heiferCount = animals.filter((a: any) => a.type === "heifer").length;
+  const lactatingCount = animals.filter((a: any) => a.milking).length;
+  const dryCount = animals.filter((a: any) => !a.milking).length;
+
+  return (
+    <ScrollView style={styles.container}>
+
+      {/* Header */}
+      <Text style={styles.header}>🐄 Paushtika</Text>
+      <Text style={styles.subHeader}>
+        Smart Cow Health Dashboard
+      </Text>
+
+      {/* Image */}
+      <Image
+        source={require("../../assets/cow_grp.jpg")}
+        style={styles.cowImage}
+      />
+
+      {/* Herd Lifecycle */}
+      <Text style={styles.sectionTitle}>Herd Lifecycle</Text>
+
+      <View style={styles.row}>
+        <Card title="Cows" value="120" color="#3498db" icon="🐄" trend="↑ 5%" />
+        <Card title="Bulls" value={bullCount} color="#636e72" icon="🐂" />
+
+      </View>
+
+      <View style={styles.row}>
+        <Card title="Heifer" value={heiferCount} color="#fdcb6e" icon="🐄" />
+        <Card title="Calves" value={calfCount} color="#fdcb6e" icon="🐮" />
+
+      </View>
+
+      <View style={styles.row}>
+      </View>
+
+      {/* Alerts */}
+      <Text style={styles.sectionTitle}>🚨 Alerts </Text>
+
+      <View style={styles.row}>
+        <Card title="Healthy" value="102" color="#2ecc71" icon="✅" trend="↑ 2%" />
+        <Card title="Sick" value="8" color="#e74c3c" icon="🚨" />
+      </View>
+
+      <View style={styles.row}>
+        <Card title="Warning" value="10" color="#f1c40f" icon="⚠️" />
+        <Card title="Pregnant" value={pregnantCount} color="#e84393" icon="🤰" />
+      </View>
+
+      <View style={styles.row}>
+        <Card title="High Temp" value={highTempCount} color="#d63031" icon="🌡" />
+        <Card title="Heart Rate" value="72 BPM" color="#9b59b6" icon="❤️" />
+      </View>
+
+      {/* Milking Status */}
+      <Text style={styles.sectionTitle}>🥛 Milking Status </Text>
+      <View style={styles.row}>
+        <Card title="Lactating" value={lactatingCount} color="#16a085" icon="🥛" />
+        <Card title="Dry" value={dryCount} color="#636e72" icon="❌" />
+      </View>
+
+      {/* AI Insights */}
+      <Text style={styles.sectionTitle}>🧠 AI Insights</Text>
+      <View style={styles.aiBox}>
+        <Text>• {pregnantCount} cows are pregnant</Text>
+        <Text>• {milkingCount} cows actively milking</Text>
+        <Text>• {highTempCount} cows show heat symptoms</Text>
+        <Text>• {calfCount} calves in herd</Text>
+        <Text>• {bullCount} bulls in herd</Text>
+      </View>
+
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    padding: 20,
+    paddingTop: 40,
+    backgroundColor: "#f5f6fa",
   },
-  stepContainer: {
-    gap: 8,
+
+  header: {
+    fontSize: 26,
+    fontWeight: "bold",
+  },
+
+  subHeader: {
+    color: "gray",
+    marginBottom: 15,
+  },
+
+  cowImage: {
+    width: "100%",
+    height: 150,
+    borderRadius: 15,
+    marginBottom: 15,
+  },
+
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+
+  card: {
+    backgroundColor: "white",
+    padding: 15,
+    borderRadius: 14,
+    width: "48%",
+    marginBottom: 15,
+    borderLeftWidth: 5,
+    elevation: 3,
+  },
+
+  cardTop: {
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  icon: {
+    marginRight: 6,
+    fontSize: 16,
+  },
+
+  cardTitle: {
+    color: "gray",
+    fontSize: 13,
+  },
+
+  cardBottom: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  cardValue: {
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+
+  trend: {
+    fontSize: 12,
+    color: "gray",
+  },
+
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginVertical: 10,
+  },
+
+  aiBox: {
+    backgroundColor: "#e8f8f5",
+    padding: 15,
+    borderRadius: 12,
   },
 });
